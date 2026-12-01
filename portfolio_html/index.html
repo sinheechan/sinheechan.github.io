@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PORTFOLIO · 신희찬</title>
+<style>
+/* 글꼴: Pretendard를 이 문서에 쓰인 글자만 잘라 assets/fonts에 동봉(인터넷 없이도 동일하게 보임).
+   문구를 새로 추가하면 없는 글자는 다음 글꼴(Pretendard 설치본 → 맑은 고딕 등)로 표시됨 */
+@font-face{font-family:"Pretendard Sub";font-weight:300;font-display:block;src:url("assets/fonts/Pretendard-Light.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:400;font-display:block;src:url("assets/fonts/Pretendard-Regular.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:500;font-display:block;src:url("assets/fonts/Pretendard-Medium.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:600;font-display:block;src:url("assets/fonts/Pretendard-SemiBold.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:700;font-display:block;src:url("assets/fonts/Pretendard-Bold.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:800;font-display:block;src:url("assets/fonts/Pretendard-ExtraBold.subset.woff2") format("woff2")}
+@font-face{font-family:"Pretendard Sub";font-weight:900;font-display:block;src:url("assets/fonts/Pretendard-Black.subset.woff2") format("woff2")}
+/* =========================================================
+   기본 규격: 슬라이드 1장 = 1440 × 810 px (16:9)
+   모든 좌표(left/top)와 슬롯 크기는 이 기준 px 값
+   ========================================================= */
+@font-face{font-family:"Noto Sub";font-weight:300;font-display:block;src:url("assets/fonts/NotoSansKR-Light.subset.woff2") format("woff2")}
+@font-face{font-family:"Noto Sub";font-weight:400;font-display:block;src:url("assets/fonts/NotoSansKR-Regular.subset.woff2") format("woff2")}
+@font-face{font-family:"Noto Sub";font-weight:500;font-display:block;src:url("assets/fonts/NotoSansKR-Medium.subset.woff2") format("woff2")}
+@font-face{font-family:"Noto Sub";font-weight:700;font-display:block;src:url("assets/fonts/NotoSansKR-Bold.subset.woff2") format("woff2")}
+@font-face{font-family:"Noto Sub";font-weight:900;font-display:block;src:url("assets/fonts/NotoSansKR-Black.subset.woff2") format("woff2")}
+:root{
+  --navy:#2d3c85; --navy-title:#425091; --teal:#1e899d;
+  --ink:#111; --sub:#595959; --line:#d9dbe3; --th:#e9ecf6; --hl:#f2f3f8;
+  --font:"Noto Sub","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pre:"Pretendard Sub","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#e8e9ee;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{padding:32px 24px 80px}
+
+/* 화면 보기: 슬라이드를 창 너비에 맞춰 축소/확대 */
+.deck{display:flex;flex-direction:column;align-items:center;gap:40px}
+.frame{width:min(1440px,100%);aspect-ratio:1440/810;position:relative;box-shadow:0 4px 24px rgba(20,30,80,.12);background:#fff}
+.frame .pno{position:absolute;right:0;bottom:-24px;font-size:12px;color:#8a8fa3;letter-spacing:.04em}
+.slide{position:absolute;left:0;top:0;width:1440px;height:810px;background:#fff;overflow:hidden;transform-origin:0 0;transform:scale(var(--s,1))}
+
+/* 위치 지정용: top = 글자 줄의 세로 중앙 */
+.t{position:absolute;white-space:nowrap;transform:translateY(-50%);line-height:1.2}
+.abs{position:absolute}
+
+/* 상단 남색 헤더 */
+.hd{position:absolute;left:0;top:0;width:1440px;height:154px;background:var(--navy);color:#fff}
+.hd .ln{position:absolute;left:0;top:77px;width:78px;height:2px;background:#fff}
+.hd .ln::after{content:"";position:absolute;right:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:#fff}
+.hd .row{font-family:var(--pre);position:absolute;left:103px;top:85px;transform:translateY(-50%);display:flex;align-items:center;white-space:nowrap}
+.hd .no{font-size:52px;font-weight:800;letter-spacing:-.01em;width:108px}
+.hd .ti{font-size:56px;font-weight:800;letter-spacing:-.02em}
+.hd .su{position:absolute;top:50%;transform:translateY(-46%);font-size:26px;font-weight:400}
+
+/* 섹션 바 */
+.sec{position:absolute;left:44px;top:199.5px;width:1234.5px;height:54px;background:var(--navy);color:#fff;font-size:26.6px;font-weight:300;display:flex;align-items:center;padding-left:14px;letter-spacing:-.01em;white-space:nowrap}
+.lead{left:55px;font-size:20.9px;font-weight:500;letter-spacing:-.015em}
+
+/* 패널 */
+.panel{position:absolute;border:2px solid var(--navy);background:#fff}
+.panel.r{border-radius:6px;overflow:hidden}
+.panel .bar{height:35px;background:var(--navy);color:#fff;font-size:17.5px;font-weight:700;display:flex;align-items:center;justify-content:center;letter-spacing:-.01em}
+
+/* 표 공통 */
+table{border-collapse:collapse;position:absolute;table-layout:fixed}
+
+/* ===== 미디어 슬롯 =====
+   <figure class="slot"> 안의 <img>를 <video>로 바꾸면 크기·위치 그대로 유지됨 */
+.slot{position:absolute;width:calc(var(--w)*1px);height:calc(var(--h)*1px);overflow:hidden;margin:0}
+.slot>img,.slot>video{width:100%;height:100%;display:block;object-fit:cover}
+.slot.fit-contain>img,.slot.fit-contain>video{object-fit:contain}
+
+/* 규격 보기(G 키) */
+.slot .spec{display:none}
+body.show-spec .slot{outline:2px dashed #ff3b6b;outline-offset:-1px}
+body.show-spec .slot .spec{display:block;position:absolute;left:4px;top:4px;padding:3px 6px;border-radius:4px;background:rgba(255,59,107,.92);color:#fff;font:600 11px/1.3 var(--font);white-space:nowrap;z-index:5;pointer-events:none}
+.tool{position:fixed;top:14px;right:14px;z-index:50;display:flex;gap:6px}
+.tool button{font:600 13px var(--font);padding:8px 12px;border-radius:8px;border:1px solid #c9ccd8;background:#fff;color:#2d3c85;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tool button.on{background:#2d3c85;color:#fff;border-color:#2d3c85}
+
+@page{size:1440px 810px;margin:0}
+@media print{
+  html,body{background:#fff;padding:0}
+  .tool,.pno{display:none!important}
+  .deck{gap:0;display:block}
+  .frame{width:1440px;height:810px;box-shadow:none;page-break-after:always;break-after:page}
+  .slide{transform:none}
+  body.show-spec .slot{outline:none} body.show-spec .slot .spec{display:none}
+}
+</style>
+</head>
+<body>
+<div class="tool"><button id="specBtn" type="button" title="단축키 G">규격 보기</button></div>
+<main class="deck">
+
+<!-- ================= 1. 표지 ================= -->
+<div class="frame"><span class="pno">1 / 9</span><section class="slide" id="p1">
+  <div class="t" style="left:56px;top:380px;font-family:var(--pre);font-size:150px;font-weight:900;color:var(--navy-title);letter-spacing:-8px">PORTFOLIO</div>
+  <div class="t" style="left:60px;top:508px;font-family:var(--pre);font-size:36px;font-weight:300;color:#444">지원자 : 신희찬</div>
+  <div class="t" style="left:61px;top:576px;font-family:var(--pre);font-size:17.7px;color:#333"><b style="font-weight:500">PHONE</b>&nbsp; 010.9921.5875</div>
+  <div class="t" style="left:61px;top:603px;font-family:var(--pre);font-size:17.7px;color:#333"><b style="font-weight:500">E-Mail</b> gmlcks0905@gmail.com</div>
+</section></div>
+
+<!-- ================= 2. 목차 ================= -->
+<div class="frame"><span class="pno">2 / 9</span><section class="slide" id="p2">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="ti" style="margin-left:19px;font-size:52px">Contents</span></div></div>
+  <div class="abs" style="left:122px;top:0;font-size:30px;font-weight:700">
+    <div class="t" style="left:0;top:278px">01</div><div class="t" style="left:0;top:362px">02</div><div class="t" style="left:0;top:446px">03</div><div class="t" style="left:0;top:535px">04</div><div class="t" style="left:0;top:629px">05</div>
+    <div class="t" style="left:116px;top:278px">소개</div><div class="t" style="left:116px;top:362px">업무·경력</div><div class="t" style="left:116px;top:446px">교육 이력</div><div class="t" style="left:116px;top:535px">개인 프로젝트</div><div class="t" style="left:116px;top:629px">분석 경력(참고)</div>
+  </div>
+  <div class="abs" style="left:528px;top:0;font-size:27.3px;font-weight:400;color:var(--sub)">
+    <div class="t" style="left:0;top:278px">자기소개 · 경력</div>
+    <div class="t" style="left:0;top:362px">담당업무 · 개발 파이프라인 · 성과</div>
+    <div class="t" style="left:0;top:446px">수강 · 수료 내역</div>
+    <div class="t" style="left:0;top:535px">데이터 파이프라인 · 컴퓨터 비전</div>
+    <div class="t" style="left:0;top:629px">[이전 직무] 광고 데이터 정제 · 지표 분석 · 리포팅</div>
+  </div>
+</section></div>
+
+<!-- ================= 3. 01 소개 ================= -->
+<div class="frame"><span class="pno">3 / 9</span><section class="slide" id="p3">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">01</span><span class="ti">소개</span><span class="su" style="left:242px">자기소개 · 경력</span></div></div>
+  <!-- 영상으로 바꾸는 예시:
+  <figure class="slot" ...>
+    <video src="assets/s01.mp4" poster="assets/s01-p3-profile.jpg" autoplay muted loop playsinline></video>
+  </figure> -->
+  <figure class="slot" id="s01" data-slot="s01" data-w="209" data-h="268" style="--w:208.8;--h:268;left:59.3px;top:231.8px"><img src="assets/s01-p3-profile.jpg" alt="프로필 사진"><span class="spec">s01 · 209×268 · 1:1.28</span></figure>
+  <div class="t" style="left:59px;top:557px;font-size:31px;font-weight:700;letter-spacing:-.02em">신희찬(Sinheechan)</div>
+  <div class="abs" style="font-family:var(--pre);left:59px;top:0;font-size:20px;font-weight:400;letter-spacing:-.01em">
+    <div class="t" style="left:0;top:624px">Name : Sinheechan</div>
+    <div class="t" style="left:0;top:657px">Birth :&nbsp;&nbsp; 1996.09.05 (만 30세)</div>
+    <div class="t" style="left:0;top:692px">E-mail :gmlcks0905@gmail.com</div>
+    <div class="t" style="left:0;top:729px">Mobile : 010 - 9921 - 5875</div>
+  </div>
+  <div class="abs" style="left:415px;top:197px;width:2px;height:556px;background:#ececec"></div>
+
+  <div class="abs" style="left:462px;top:0;letter-spacing:-.015em">
+    <div class="t" style="left:0;top:216px;font-size:30px;font-weight:700">자기소개</div>
+    <div style="font-size:17.2px;font-weight:500">
+      <div class="t" style="left:0;top:265px">안녕하세요. 경험을 통해 성장하는 데이터 엔지니어 신희찬입니다.</div>
+      <div class="t" style="left:0;top:298px">복잡한 문제를 명확하게 풀어내는 데이터 엔지니어입니다.</div>
+      <div class="t" style="left:0;top:328px">코드와 문서 모두 다음 사람이 바로 이해할 수 있게 만드는 것을 원칙으로 합니다.</div>
+      <div class="t" style="left:0;top:358px">개발을 넘어 사업을 이해하고 프로젝트를 주도하는 엔지니어로 성장하는 것이 목표입니다.</div>
+    </div>
+    <div class="t" style="left:0;top:418px;font-size:30px;font-weight:700">사용 언어 및 도구</div>
+    <div style="font-size:16.5px;font-weight:500">
+      <div class="t" style="left:0;top:465px">● 언어 : Python, R, SQL</div>
+      <div class="t" style="left:0;top:495px">● ML / DL : scikit-learn, PyTorch</div>
+      <div class="t" style="left:0;top:525px">● 데이터·인프라 : PostgreSQL, Docker, MQTT, Streamlit, DBeaver</div>
+    </div>
+    <div class="t" style="left:0;top:595px;font-size:30px;font-weight:700">경력 및 교육 이력</div>
+  </div>
+  <div class="abs" style="left:640px;top:658px;width:560px;border-top:2.5px dashed #c8c8c8"></div>
+  <figure class="slot fit-contain" id="s02" data-slot="s02" data-w="188" data-h="72" style="--w:187.5;--h:72.3;left:467px;top:621.5px"><img src="assets/s02-p3-logo-ivekorea.png" alt="logo-ivekorea"><span class="spec">s02 · 188×72 · 2.59:1</span></figure><figure class="slot fit-contain" id="s03" data-slot="s03" data-w="188" data-h="61" style="--w:187.5;--h:61.3;left:692px;top:623.8px"><img src="assets/s03-p3-logo-itkorea.png" alt="logo-itkorea"><span class="spec">s03 · 188×61 · 3.06:1</span></figure><figure class="slot fit-contain" id="s04" data-slot="s04" data-w="188" data-h="72" style="--w:187.5;--h:72.2;left:934.6px;top:620.1px"><img src="assets/s04-p3-logo-progressmedia.png" alt="logo-progressmedia"><span class="spec">s04 · 188×72 · 2.60:1</span></figure><figure class="slot fit-contain" id="s05" data-slot="s05" data-w="188" data-h="72" style="--w:187.5;--h:72.2;left:1189.8px;top:619.3px"><img src="assets/s05-p3-logo-smartbank.png" alt="logo-smartbank"><span class="spec">s05 · 188×72 · 2.60:1</span></figure>
+  <div class="abs" style="font-family:var(--pre);top:0;left:0;font-size:14px;color:#222;text-align:center">
+    <div class="t" style="left:562px;top:718px;transform:translate(-50%,-50%)">IVE_KOREA</div>
+    <div class="t" style="left:562px;top:742px;transform:translate(-50%,-50%)">데이터 분석 직무 수행</div>
+    <div class="t" style="left:785px;top:718px;transform:translate(-50%,-50%)">Python, R, SQL 과정 이수</div>
+    <div class="t" style="left:785px;top:742px;transform:translate(-50%,-50%)">AI 빅데이터 분석과정 이수</div>
+    <div class="t" style="left:1027px;top:717px;transform:translate(-50%,-50%)">PROGRESS MEDIA</div>
+    <div class="t" style="left:1027px;top:741px;transform:translate(-50%,-50%)">데이터 분석 직무 수행</div>
+    <div class="t" style="left:1283px;top:717px;transform:translate(-50%,-50%);font-size:13px">SMARTBANK</div>
+    <div class="t" style="left:1283px;top:740px;transform:translate(-50%,-50%);font-size:13px">국방 사업 SW 개발 / 사업관리</div>
+  </div>
+</section></div>
+
+<!-- ================= 4. 02 업무·경력 (항적 탐지) ================= -->
+<div class="frame"><span class="pno">4 / 9</span><section class="slide" id="p4">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">02</span><span class="ti">업무·경력</span><span class="su" style="left:365px">담당업무 · 개발 파이프라인 · 성과</span></div></div>
+  <div class="sec">□ 항적 탐지 : 데이터 라벨링 자동화 SW 개발(①) / AI 모델 학습 및 추출 프레임워크 개발(②)</div>
+  <div class="t lead" style="top:300px">① 레이더 항적 데이터와 관측정보를 자동 매칭하여 표적별 학습데이터 생성하는 오토라벨링 S/W 개발</div>
+  <div class="t lead" style="top:334px">② 항적 데이터 기반 표적 분류 모델 학습 프레임워크 개발 및 학습된 모델 기반 데이터 추출하여 미확인 표적 분류 프레임워크 개발</div>
+  <table class="t4" style="left:55px;top:400px;width:805px">
+    <colgroup><col style="width:123px"><col style="width:402px"><col></colgroup>
+    <thead><tr><th>단계</th><th>주요 내용</th><th>성과</th></tr></thead>
+    <tbody>
+      <tr><td>1 데이터 통합</td><td>데이터 전처리, 결측치 제거, 시간 포맷·인코딩</td><td>데이터 400만건 / 약 250TB 처리</td></tr>
+      <tr><td>2 라벨링 자동화</td><td>TK 기반 자체 라벨링 툴(GUI) 개발</td><td>소요시간 6시간 → 2시간 (67% 단축)</td></tr>
+      <tr><td>3 품질 검증</td><td>NIA 품질관리 가이드 기준 데이터 품질검증 툴(GUI) 개발</td><td>품질항목 정확도 99% 이상 기준 충족</td></tr>
+      <tr><td>4 모델 학습</td><td>구간 단위 분할 후 다중 알고리즘 학습 파이프라인 구축</td><td>분류 알고리즘 총 12개 모델 학습 및 분석</td></tr>
+      <tr><td>5 성능 평가</td><td>K-Fold 교차검증 기반 F1·ROC/AUC·혼동행렬 평가</td><td>목표 정확도 90% 이상 달성 [93.29%]</td></tr>
+      <tr><td>6 데이터 추출</td><td>학습된 모델 기반 추출데이터 생성</td><td>목표 수량 대비 약 450% 데이터 생성</td></tr>
+    </tbody>
+  </table>
+  <style>
+    .t4 th{height:36px;background:var(--th);color:var(--navy);font-size:17px;font-weight:700;text-align:center}
+    .t4 td{height:54.5px;font-size:16.9px;font-weight:400;padding:0 0 0 5px;border-top:1px solid var(--line);border-right:1px solid var(--line);letter-spacing:-.01em;white-space:nowrap}
+    .t4 td:last-child{text-align:center;padding:0;border-right:0;font-size:16px}
+    .t4 tbody tr:last-child td{border-bottom:1px solid var(--line)}
+  </style>
+  <figure class="slot fit-contain" id="s06" data-slot="s06" data-w="263" data-h="362" style="--w:263.3;--h:362.4;left:876px;top:396.9px"><img src="assets/s06-p4-report-1.png" alt="보고서 예시 1"><span class="spec">s06 · 263×362 · 1:1.38</span></figure><figure class="slot fit-contain" id="s07" data-slot="s07" data-w="272" data-h="362" style="--w:271.6;--h:362.4;left:1147.7px;top:396.9px"><img src="assets/s07-p4-report-2.png" alt="보고서 예시 2"><span class="spec">s07 · 272×362 · 3:4</span></figure>
+  <div class="t" style="left:875px;top:783px;font-size:17.2px;color:#0e6d62">※ 보안상 실제 보고서와 내용이 다르며, 유사 데이터를 활용하여 작성하였음</div>
+</section></div>
+
+<!-- ================= 5. 02 업무·경력 (사업관리·품질) ================= -->
+<div class="frame"><span class="pno">5 / 9</span><section class="slide" id="p5">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">02</span><span class="ti">업무·경력</span><span class="su" style="left:365px">담당업무 · 개발 파이프라인 · 성과</span></div></div>
+  <div class="sec">□ 사업관리·개발 산출물 작성(①) / 데이터 품질관리 체계 구축(②)</div>
+  <div class="t lead" style="top:300px">① 사업관리 문서(WBS, 요구사항 추적표 등)와 개발문서(화면설계서, 프로그램 명세서, 운용자 매뉴얼 등) 개발 산출물 총 62건 작성 및 관리</div>
+  <div class="t lead" style="top:334px">② 수집·정제·가공·검사 가이드라인 수립, 단계별 데이터 품질관리 체계 구축 및 전사 배포</div>
+
+  <div class="panel" style="left:54.5px;top:390px;width:611px;height:376px"><div class="bar">① 사업관리·개발 산출물 작성</div></div>
+  <div class="t" style="left:66px;top:440px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px"><i style="display:inline-block;width:4px;height:13px;border-radius:1px;background:var(--navy)"></i>사업관리 문서</div>
+  <table class="t5" style="left:67px;top:456px;width:583px">
+    <colgroup><col style="width:99px"><col style="width:70px"><col><col style="width:43px"></colgroup>
+    <thead><tr><th>요구사항 분류</th><th class="cd">코드</th><th>대응 산출물</th><th class="n">건수</th></tr></thead>
+    <tbody>
+      <tr><td>공통</td><td class="cd">CMR</td><td>사업수행계획서 · 과업대비표 · 요구사항추적표 등</td><td class="n">9</td></tr>
+      <tr><td>시스템 장비</td><td class="cd">ECR</td><td>체계구성도 · HW 장비서류 · 폴더구성도 등</td><td class="n">12</td></tr>
+      <tr><td>보안</td><td class="cd">SER</td><td>보안계획서 · SW 반입목록 대장 등</td><td class="n">3</td></tr>
+      <tr><td>데이터</td><td class="cd">DAR</td><td>데이터 구축 가이드라인 · 데이터 카탈로그 · 변수분석 보고서 등</td><td class="n">10</td></tr>
+      <tr><td>테스트</td><td class="cd">TER</td><td>장애복구 테스트 계획·결과서 · 시험평가 등</td><td class="n">4</td></tr>
+      <tr><td>품질</td><td class="cd">QUR</td><td>품질관리 계획·결과서 · 자가점검대장 · 검사기준서 등</td><td class="n">8</td></tr>
+      <tr><td>제약사항</td><td class="cd">COR</td><td>정제도구 명세서 · 운영자 사용설명서 · 유스케이스 명세서 등</td><td class="n">5</td></tr>
+      <tr><td>프로젝트 관리</td><td class="cd">PMR</td><td>WBS · 변경/위험·이슈 관리대장 · 주간·월간 보고 등</td><td class="n">8</td></tr>
+      <tr><td>프로젝트 지원</td><td class="cd">PSR</td><td>하자 및 유지보수 계획서 · 교육계획서 등</td><td class="n">3</td></tr>
+    </tbody>
+    <tfoot><tr><td><b>합계</b></td><td class="cd"><b>9개 분류</b></td><td>산출물관리대장 · 품질점검표로 버전·이력 관리</td><td class="n"><b>62</b></td></tr></tfoot>
+  </table>
+  <style>
+    .t5{border-top:1.5px solid #222;border-bottom:1.5px solid #222}
+    .t5 th,.t5 td{font-size:10.8px;height:26.7px;padding:0 0 0 6px;text-align:left;white-space:nowrap;letter-spacing:-.01em}
+    .t5 th{font-weight:700;height:27.5px;border-bottom:1px solid #222}
+    .t5 td{font-weight:400;color:#222;border-bottom:1px solid #e4e6ec}
+    .t5 tfoot td{border-top:1px solid #222;border-bottom:0;height:27px}
+    .t5 .cd{text-align:center;padding:0;background:#eef0f8;color:var(--navy)}
+    .t5 th.cd{color:var(--navy)}
+    .t5 .n{text-align:center;padding:0 6px 0 0}
+    .t5 b{font-weight:700}
+  </style>
+
+  <div class="panel" style="left:682px;top:390px;width:594px;height:377.5px"><div class="bar">② 데이터 품질관리 프로세스</div></div>
+  <figure class="slot fit-contain" id="s08" data-slot="s08" data-w="586" data-h="336" style="--w:586;--h:336;left:686px;top:428.5px"><img src="assets/s08-p5-quality-flow.png" alt="데이터 품질관리 프로세스 도식"><span class="spec">s08 · 586×336 · 1.74:1</span></figure>
+</section></div>
+
+<!-- ================= 6. 03 교육이력 ================= -->
+<div class="frame"><span class="pno">6 / 9</span><section class="slide" id="p6">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">03</span><span class="ti">교육이력</span><span class="su" style="left:340px">수강 · 수료 내역</span></div></div>
+  <div class="sec">□ IT KOREA ACADEMY 빅데이터 분석과정 수료(①) / CS50x·MIT 알고리즘 강의 수료(②)</div>
+  <div class="t lead" style="top:300px">① 빅데이터 분석과정 수료(2023.08~2024.05, 10개월) : Python·R 데이터 분석, MySQL DB 관리, ML 예측·DL 분류 모델 구축</div>
+  <div class="t lead" style="top:334px">② Harvard CS50x 2026 및 MIT Introduction to Algorithms 수료 : C 기반 프로그래밍, 자료구조(동적 배열·덱)·정렬 알고리즘, 점근적 복잡도 등 알고리즘 분석</div>
+  <figure class="slot fit-contain" id="s09" data-slot="s09" data-w="224" data-h="330" style="--w:224;--h:329.8;left:54.4px;top:426.9px"><img src="assets/s09-p6-cert-1.png" alt="cert-1"><span class="spec">s09 · 224×330 · 1:1.47</span></figure><figure class="slot fit-contain" id="s10" data-slot="s10" data-w="224" data-h="330" style="--w:223.7;--h:329.8;left:308.3px;top:426.9px"><img src="assets/s10-p6-cert-2.png" alt="cert-2"><span class="spec">s10 · 224×330 · 1:1.47</span></figure><figure class="slot fit-contain" id="s11" data-slot="s11" data-w="223" data-h="330" style="--w:222.8;--h:329.8;left:561.4px;top:426.9px"><img src="assets/s11-p6-cert-3.png" alt="cert-3"><span class="spec">s11 · 223×330 · 2:3</span></figure><figure class="slot fit-contain" id="s12" data-slot="s12" data-w="223" data-h="330" style="--w:223.3;--h:329.8;left:819.3px;top:426.9px"><img src="assets/s12-p6-cert-4.png" alt="cert-4"><span class="spec">s12 · 223×330 · 1:1.48</span></figure><figure class="slot fit-contain" id="s13" data-slot="s13" data-w="222" data-h="330" style="--w:222.2;--h:329.8;left:1092.8px;top:426.9px"><img src="assets/s13-p6-cert-5.png" alt="cert-5"><span class="spec">s13 · 222×330 · 2:3</span></figure>
+</section></div>
+
+<!-- ================= 7. 04 개인 프로젝트 (데이터 파이프라인) ================= -->
+<div class="frame"><span class="pno">7 / 9</span><section class="slide" id="p7">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">04</span><span class="ti">개인 프로젝트</span><span class="su" style="left:443px">데이터 파이프라인</span></div></div>
+  <div class="sec">□ 공장 전력 피크 제어 엣지 시스템 : 실시간 수집·적재 자동화 및 AI 피크 예측</div>
+  <div class="t lead" style="top:291px;left:52px">•&nbsp; 공장 전력을 Modbus로 1초마다 수집해 15분 수요를 예측하고, 목표 초과 시 ESS·부하를 자동 제어하는 엣지 시스템 구축</div>
+  <div class="t lead" style="top:326px;left:52px">•&nbsp; MQTT·PostgreSQL 기반 무손실 적재와 ML 보정 예측(앙상블)을 Streamlit 대시보드로 시각화</div>
+
+  <div class="panel" style="left:54.5px;top:366.5px;width:714px;height:400px"></div>
+  <figure class="slot fit-contain" id="s14" data-slot="s14" data-w="706" data-h="188" style="--w:706;--h:188;left:58px;top:372px"><img src="assets/s14-p7-architecture.png" alt="현장·서버 구성도"><span class="spec">s14 · 706×188 · 3.76:1</span></figure>
+  <div class="t" style="left:73px;top:573px;font-size:15px;font-weight:700;color:var(--navy)">기존 대비 개선</div>
+  <table class="t7" style="left:73.5px;top:588.5px;width:671.5px">
+    <colgroup><col style="width:182px"><col style="width:83px"><col style="width:130.5px"><col></colgroup>
+    <thead><tr><th>항목</th><th class="c">기존</th><th class="c hl" style="color:var(--navy)">개선</th><th class="c">적용 결과</th></tr></thead>
+    <tbody>
+      <tr><td>피크 예측 오차 (초반 8분)</td><td class="c g">62.1 kW</td><td class="c hl g">34.8 kW</td><td>구간 초반부터 정확도 44% 개선</td></tr>
+      <tr><td>피크 사전 경고</td><td class="c g">12.8분 전</td><td class="c hl g">7.3분 전</td><td>ESS 방전 · 설비 조정 시간 5.5분 확보</td></tr>
+      <tr><td>놓친 피크</td><td class="c g">5건</td><td class="c hl g">3건</td><td>요금 기준 초과 위험 40% 감소</td></tr>
+      <tr><td>불필요한 경보</td><td class="c g">43건</td><td class="c hl g">22건</td><td>불필요 경보로 설비를 멈추는 일 48% 감소</td></tr>
+      <tr class="last"><td>통신 끊김 시 데이터</td><td class="c">구간 누락</td><td class="c hl" style="color:var(--navy);font-weight:700">보관 후 재전송 작업</td><td>복구 후에도 기록 누락 없음</td></tr>
+    </tbody>
+  </table>
+  <style>
+    .t7{border-top:1.2px solid #222;border-bottom:1.2px solid #222}
+    .t7 th,.t7 td{font-size:13px;height:26px;padding:0 0 0 4px;text-align:left;white-space:nowrap;letter-spacing:-.01em}
+    .t7 th{font-weight:700;height:26.5px;border-bottom:1px solid #222}
+    .t7 td{font-weight:400;color:#222}
+    .t7 tr.last td{height:32.5px}
+    .t7 .c{text-align:center;padding:0}
+    .t7 .hl{background:var(--hl)}
+    .t7 .g{color:#8a8a8a}
+  </style>
+
+  <div class="panel" style="left:781.5px;top:366.5px;width:605px;height:400px"></div>
+  <figure class="slot" id="s15" data-slot="s15" data-w="577" data-h="368" style="--w:577.3;--h:368.5;left:794.7px;top:384.7px"><img src="assets/s15-p7-dashboard.png" alt="실시간 모니터링 대시보드"><span class="spec">s15 · 577×368 · 1.57:1</span></figure>
+</section></div>
+
+<!-- ================= 8. 04 개인 프로젝트 (컴퓨터 비전) ================= -->
+<div class="frame"><span class="pno">8 / 9</span><section class="slide" id="p8">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">04</span><span class="ti">개인 프로젝트</span><span class="su" style="left:443px">컴퓨터 비전</span></div></div>
+  <div class="sec">□ 컴퓨터 비전 기반 객체 탐지(①) / 이미지 기반 이상 탐지 모델 구축(②,③)</div>
+  <div class="t lead" style="top:300px">① YOLOv5·v8 기반 CCTV·블랙박스 영상 객체 탐지, 차간거리 탐지 및 실시간 차량 부품 인식 모델 구축</div>
+  <div class="t lead" style="top:334px">②,③ Unet 세그멘테이션 기반 차량 손상 탐지·수리비 산출, CAM 기반 화재·주차 공간 인식 모델 구현</div>
+
+  <div class="panel r" style="left:54.5px;top:386px;width:422px;height:387px"><div class="bar" style="height:43px;font-size:19px">① 스마트 안전 블랙박스</div></div>
+  <div class="panel r" style="left:506px;top:386px;width:422px;height:387px;border-color:var(--teal)"><div class="bar" style="height:43px;font-size:19px;background:var(--teal)">② 비정형객체 인식 기반 이상 탐지</div></div>
+  <div class="panel r" style="left:956.5px;top:386px;width:422px;height:387px"><div class="bar" style="height:43px;font-size:19px">③ 지능형 화재 감지 시스템</div></div>
+
+  <div class="t uses" style="left:72px;top:461px"><b>사용 기술</b> Python · PyTorch · YOLOv5/v8</div>
+  <div class="t uses" style="left:523px;top:461px"><b>사용 기술</b> Python · Unet (사전 학습 모델)</div>
+  <div class="t uses" style="left:974px;top:461px"><b>사용 기술</b> Python · 이미지 분류 · 객체 검출</div>
+  <figure class="slot" id="s16" data-slot="s16" data-w="189" data-h="127" style="--w:189.3;--h:126.7;left:72.3px;top:506.2px"><img src="assets/s16-p8-blackbox-1.jpg" alt="blackbox-1"><span class="spec">s16 · 189×127 · 3:2</span></figure><figure class="slot" id="s17" data-slot="s17" data-w="189" data-h="127" style="--w:189.4;--h:126.7;left:270.5px;top:506.2px"><img src="assets/s17-p8-blackbox-2.jpg" alt="blackbox-2"><span class="spec">s17 · 189×127 · 3:2</span></figure><figure class="slot" id="s18" data-slot="s18" data-w="126" data-h="127" style="--w:126.1;--h:126.7;left:522.5px;top:506.2px"><img src="assets/s18-p8-damage-1.jpg" alt="damage-1"><span class="spec">s18 · 126×127 · 1:1</span></figure><figure class="slot" id="s19" data-slot="s19" data-w="126" data-h="127" style="--w:126;--h:126.7;left:649.9px;top:506.2px"><img src="assets/s19-p8-damage-2.jpg" alt="damage-2"><span class="spec">s19 · 126×127 · 1:1</span></figure><figure class="slot" id="s20" data-slot="s20" data-w="125" data-h="127" style="--w:125.2;--h:126.7;left:784.9px;top:506.2px"><img src="assets/s20-p8-damage-3.jpg" alt="damage-3"><span class="spec">s20 · 125×127 · 1:1</span></figure><figure class="slot" id="s21" data-slot="s21" data-w="124" data-h="124" style="--w:123.8;--h:123.7;left:974.2px;top:507.7px"><img src="assets/s21-p8-fire-1.jpg" alt="fire-1"><span class="spec">s21 · 124×124 · 1:1</span></figure><figure class="slot" id="s22" data-slot="s22" data-w="124" data-h="124" style="--w:123.8;--h:123.7;left:1105.4px;top:507.7px"><img src="assets/s22-p8-fire-2.jpg" alt="fire-2"><span class="spec">s22 · 124×124 · 1:1</span></figure><figure class="slot" id="s23" data-slot="s23" data-w="124" data-h="124" style="--w:123.8;--h:123.7;left:1238.1px;top:507.7px"><img src="assets/s23-p8-fire-3.jpg" alt="fire-3"><span class="spec">s23 · 124×124 · 1:1</span></figure>
+  <ul class="bl" style="left:72px"><li>CCTV 건설 현장 사람 객체 인식 시 신호처리</li><li>블랙박스 영상 도로정보 추출 · 차간거리 탐지</li><li>대용량 이미지·영상 기반 실시간 차량 부품 인식</li></ul>
+  <ul class="bl" style="left:523px"><li>손상 종류(파손·찌그러짐·스크래치·이격) 탐지</li><li>손상 면적 기반 수리가격 책정 · 예상 비용 산출</li><li>가격 책정 기준 시각자료 제공</li></ul>
+  <ul class="bl" style="left:974px"><li>대용량 이미지 학습 기반 주차장 공간 인식</li><li>영상 프레임 컷 감지 · 전환점 추출</li><li>이상탐지 조건 학습 모델 CAM 시각화</li></ul>
+  <style>
+    .uses{font-size:15px;color:#333;letter-spacing:-.01em}
+    .uses b{color:var(--navy);font-weight:700}
+    .bl{position:absolute;top:670px;list-style:none;font-size:14.4px;color:#222;letter-spacing:-.01em}
+    .bl li{position:relative;padding-left:15px;height:22px;line-height:22px;white-space:nowrap}
+    .bl li::before{content:"";position:absolute;left:1px;top:8.5px;width:5px;height:5px;border-radius:50%;background:#222}
+  </style>
+</section></div>
+
+<!-- ================= 9. 05 분석 경력(참고) ================= -->
+<div class="frame"><span class="pno">9 / 9</span><section class="slide" id="p9">
+  <div class="hd"><span class="ln"></span><div class="row"><span class="no">05</span><span class="ti">분석 경력(참고)</span><span class="su" style="left:472px">[이전 직무] 광고 데이터 정제 · 지표 분석 · 리포팅</span></div></div>
+  <div class="sec">□ 광고 성과 데이터 분석·리포트 작성(①) / 광고 성과 대시보드 구축(②)</div>
+  <div class="t lead" style="top:300px">① 매체별 소비자 지표(노출·클릭·매출·ROAS) 성과 리포트 기반 예산분배 및 전략 기획</div>
+  <div class="t lead" style="top:334px">② Python 전처리 데이터 Google Looker Studio와 연동 및 실시간 전략 및 매체 성과 모니터링 대시보드 구축</div>
+
+  <div class="panel r" style="left:57px;top:372px;width:640px;height:406px"><div class="bar" style="height:43px;font-size:19px">① 성과 분석 리포트</div></div>
+  <div class="panel r" style="left:726.5px;top:372px;width:640px;height:406px"><div class="bar" style="height:43px;font-size:19px">② 성과 분석 대시보드</div></div>
+  <div class="t" style="left:77px;top:448px;font-size:16.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em">매체 별 예산 운영계획 · 성과 분석 리포트 작성</div>
+  <figure class="slot fit-contain" id="s24" data-slot="s24" data-w="598" data-h="248" style="--w:598.5;--h:248.2;left:78.2px;top:500.7px;box-shadow:0 2px 6px rgba(0,0,0,.18)"><img src="assets/s24-p9-report.png" alt="성과 분석 리포트"><span class="spec">s24 · 598×248 · 2.41:1</span></figure><figure class="slot fit-contain" id="s25" data-slot="s25" data-w="357" data-h="36" style="--w:357.2;--h:35.5;left:747.4px;top:423.8px"><img src="assets/s25-p9-tool-logos.png" alt="Python · Visual Studio · Google Looker Studio"><span class="spec">s25 · 357×36 · 10.06:1</span></figure><figure class="slot" id="s26" data-slot="s26" data-w="293" data-h="236" style="--w:292.8;--h:235.7;left:753.9px;top:503px"><img src="assets/s26-p9-dashboard-1.png" alt="dashboard-1"><span class="spec">s26 · 293×236 · 5:4</span></figure><figure class="slot" id="s27" data-slot="s27" data-w="296" data-h="233" style="--w:295.8;--h:233.2;left:1054.6px;top:505.5px"><img src="assets/s27-p9-dashboard-2.png" alt="dashboard-2"><span class="spec">s27 · 296×233 · 5:4</span></figure>
+</section></div>
+
+</main>
+<script>
+// 창 크기에 맞춰 슬라이드 배율 계산
+function fit(){document.querySelectorAll('.frame').forEach(f=>f.querySelector('.slide').style.setProperty('--s',f.clientWidth/1440));}
+addEventListener('resize',fit);fit();
+// 규격 보기 토글 (버튼 또는 G 키)
+const btn=document.getElementById('specBtn');
+function toggleSpec(){document.body.classList.toggle('show-spec');btn.classList.toggle('on');}
+btn.addEventListener('click',toggleSpec);
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.ctrlKey&&!e.metaKey)toggleSpec();});
+</script>
+</body>
+</html>
