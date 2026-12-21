@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1c1f">
+<meta name="robots" content="noindex">
+<title>SHC 일정</title>
+<link rel="manifest" href="/shc/manifest.webmanifest">
+<link rel="icon" href="/shc/icon-192.png">
+<link rel="apple-touch-icon" href="/shc/icon-192.png">
+<style>
+html,body{margin:0;height:100%;background:#e8e9e6;font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#16171a}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+#msg{padding:32px 24px;text-align:center}
+@media (prefers-color-scheme:dark){html,body{background:#121315;color:#ececea}}
+</style>
+</head>
+<body>
+<div id="msg" hidden>SHC 홈의 폰 QR로 한 번 열기 필요</div>
+<script>
+// SHC 홈 폰 앱 껍데기: 홈 화면 아이콘용. 실제 화면은 구글 Apps Script 웹 앱.
+// 주소(열쇠 포함)는 QR 링크의 # 뒤로 한 번 받아 이 폰에만 저장 (이 페이지·저장소에는 없음)
+window.addEventListener("hashchange", function () { location.reload(); });
+(function () {
+  var PREFIX = "https://script.google.com/macros/s/";
+  var h = decodeURIComponent(location.hash.slice(1));
+  try { if (h.indexOf(PREFIX) === 0) { localStorage.setItem("shc-app-url", h); history.replaceState(null, "", location.pathname); } } catch (e) {}
+  var url = null;
+  try { url = localStorage.getItem("shc-app-url"); } catch (e) {}
+  if (!url || url.indexOf(PREFIX) !== 0) { document.getElementById("msg").hidden = false; return; }
+  var f = document.createElement("iframe");
+  f.src = url; f.title = "SHC 일정"; f.allow = "clipboard-write";
+  document.body.appendChild(f);
+})();
+</script>
+</body>
+</html>
